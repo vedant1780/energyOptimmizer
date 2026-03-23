@@ -1,0 +1,23 @@
+package com.example.energyOptimmizer.Service;
+
+import com.example.energyOptimmizer.Repositories.UserRepository;
+import com.example.energyOptimmizer.model.User;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+public class UserService {
+
+    @Autowired
+    private UserRepository userRepository;
+
+    public User addUser(User user) {
+        return userRepository.save(user);
+    }
+
+    public List<User> getAllUsers() {
+        return userRepository.findAll();
+    }
+}
